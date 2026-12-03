@@ -115,7 +115,11 @@ public static class LiveStockDeviceNodeNames
 
         public const string AutoFilter = "AutoFilter";
 
+        public const string AutoFilter2 = "AutoFilter2";
+
         public const string AutoPan = "AutoPan";
+
+        public const string AutoPan2 = "AutoPan2";
 
         public const string BeatRepeat = "BeatRepeat";
 
@@ -136,6 +140,8 @@ public static class LiveStockDeviceNodeNames
         public const string Delay = "Delay";
 
         public const string DrumBuss = "DrumBuss";
+
+        public const string DrumCell = "DrumCell";
 
         public const string DynamicTube = "Tube";
 

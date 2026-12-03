@@ -66,5 +66,9 @@ public class AllDevices : AbstractMultiMapIndexCreationTask<AllDevices.Result>
                                 Device = g.First().Device,
                                 IsEnabled = g.First().IsEnabled
                             };
+
+        // Corax (RavenDB 7's default search engine) refuses to index complex objects.
+        // Device is only read back from the results, never searched, so do not index it.
+        Index(x => x.Device, FieldIndexing.No);
     }
 }
