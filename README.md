@@ -229,7 +229,7 @@ Since not all music producers (Ableton Live users) work in/with the same platfor
 
 ### Development dependencies
 
-The `als-tools` project is currently developed using [.NET 8](https://dotnet.microsoft.com). To build and run the tool from its source-code, the **.NET 8 SDK** must be installed on your computer. This includes the SDK itself and Runtime packages as well.
+The `als-tools` project is currently developed using [.NET 10](https://dotnet.microsoft.com). To build and run the tool from its source-code, the **.NET 10 SDK** must be installed on your computer. This includes the SDK itself and Runtime packages as well.
 
 > In the future, ready-to-run binaries could be available in the releases page.
 
@@ -237,7 +237,7 @@ Click [here](https://dotnet.microsoft.com/en-us/download) to visit the .NET down
 
 ## Tech stack
 
-- [.NET 8](https://dotnet.microsoft.com) console application
+- [.NET 10](https://dotnet.microsoft.com) console application
 - [Blazor server](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor) front-end using C#
 - [Radzen](http://blazor.radzen.com) Blazor components
 - [RavenDB](http://ravendb.net) embedded NoSQL document database

@@ -24,3 +24,4 @@ publish-web.sh
 src/DbData/*
 src/als-tools.sln.DotSettings.user
 src/.idea/*
+src/DbData-backup-*/

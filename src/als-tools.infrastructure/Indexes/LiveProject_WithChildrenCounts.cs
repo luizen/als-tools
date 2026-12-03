@@ -34,5 +34,9 @@ public class LiveProject_WithChildrenCounts : AbstractIndexCreationTask<LiveProj
                                 ScenesCount = g.Sum(x => x.ScenesCount),
                                 LocatorsCount = g.Sum(x => x.LocatorsCount)
                             };
+
+        // Corax (RavenDB 7's default search engine) refuses to index complex objects.
+        // Project is only read back from the results, never searched, so do not index it.
+        Index(x => x.Project, FieldIndexing.No);
     }
 }
