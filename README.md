@@ -12,6 +12,7 @@ Ableton Live Set tools, or simply als-tools, brings easy-to-use search, listing,
 - List all projects stored in the database.
 - Count the number of projects stored in the database.
 - Locate projects containing one or more plugins, by plugin name (CLI only yet).
+- List the audio samples used by each project, and all samples used across all projects. Works with projects saved by Live 8 up to Live 12.
 - [CLI](#console-cli) and [Web front-end](#web-front-end).
 - [Statistics](#statistics)
 
@@ -192,19 +193,23 @@ Copyright (C) 2024 als-tools.ui.cli
     dotnet run
     ```
 
-4. Open your browser of choice at [http://localhost:9500](http://localhost:9500) and open the Settings page (last icon on the left menu). Or go directly to the [Settings](http://localhost:9500/settings) page. Once there, click the `INIT DB` button to initialize the database with data extracted from Live sets (\*.als) and clips (\*.alc) files.
+4. Open your browser of choice at [http://localhost:5000](http://localhost:5000) and open the Settings page (last icon on the left menu). Or go directly to the [Settings](http://localhost:5000/settings) page. Once there, click the `INIT DB` button to initialize the database with data extracted from Live sets (\*.als) and clips (\*.alc) files.
 
-5. After the database is initialized, navigate to the [Projects](http://localhost:9500) page (first menu item in the left) and start your project analysis.
+    > `dotnet run` uses the `BlazorServer` launch profile, which listens on `http://localhost:5000` and `https://localhost:5001` and runs in the `Development` environment. If you run the web app any other way without publishing it, set `ASPNETCORE_ENVIRONMENT=Development`; otherwise the page styles and scripts are not served.
+
+5. After the database is initialized, navigate to the [Projects](http://localhost:5000) page (first menu item in the left) and start your project analysis.
 
 6. At the very end of each project line, in the Projects grid, an ℹ️ info icon can be clicked for more details like:
     - All tracks (including their color)
     - All plugins, stock devices and max for live devices used in the chosen project.
+    - All samples (audio files) used in the chosen project.
 
-7. A [Statistics](http://localhost:9500/stats) page is also available so you can have knowledge like:
+7. A [Statistics](http://localhost:5000/stats) page is also available so you can have knowledge like:
     - Total of projects loaded
     - All plugins used
     - All stock devices used
     - All max for live devices used
+    - All samples used (distinct file paths)
     - Track count per project
     - Plugin count per project
     - Stock devices count per project
@@ -214,6 +219,33 @@ Copyright (C) 2024 als-tools.ui.cli
     - Most used Plugins
     - Most used Stock Devices
     - Most used MaxForLive devices
+
+## Database
+
+Both front-ends use an embedded [RavenDB](https://ravendb.net) database, stored in the `src/DbData` folder. It is created automatically the first time the application starts.
+
+### RavenDB license (optional)
+
+The embedded database runs without a license. If you have a RavenDB license (for example, the free Community license from [ravendb.net](https://ravendb.net/buy)):
+
+1. Save the license JSON as `ravendb-license.json` in the repository root folder. This file is listed in `.gitignore`, so it is never committed.
+2. Check the `DbOptions` section of `appsettings.json` (in both `src/als-tools.ui.cli` and `src/als-tools.ui.web`):
+
+    ```json
+    "DbOptions": {
+        "LicensePath": "../../../../../ravendb-license.json",
+        "EulaAccepted": true
+    }
+    ```
+
+    - `LicensePath` is resolved from the application's build output folder (`bin/Debug/net10.0`). If the file does not exist, the database starts without a license.
+    - `EulaAccepted: true` accepts the [RavenDB EULA](https://ravendb.net/legal), which is required for the license to be activated.
+
+> RavenDB reads `LicensePath` only when it **creates** a new database. To license a database that already exists, activate the license once through RavenDB Studio (`http://localhost:8099` while the application is running), or delete the `src/DbData` folder and initialize the database again.
+
+### Upgrading from RavenDB 6 (als-tools built on .NET 8)
+
+als-tools now uses RavenDB 7.2. A database created by an earlier version of als-tools may fail to start with a `LicenseExpiredException`. If that happens, delete (or move away) the `src/DbData` folder and initialize the database again (`initdb` in the CLI, or `INIT DB` in the web Settings page). Your Live sets are only read, never changed.
 
 ## System requirements
 
@@ -240,6 +272,6 @@ Click [here](https://dotnet.microsoft.com/en-us/download) to visit the .NET down
 - [.NET 10](https://dotnet.microsoft.com) console application
 - [Blazor server](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor) front-end using C#
 - [Radzen](http://blazor.radzen.com) Blazor components
-- [RavenDB](http://ravendb.net) embedded NoSQL document database
+- [RavenDB](http://ravendb.net) 7.2 embedded NoSQL document database
 - [Serilog](http://serilog.net) logging library
 - [CommandLineParser](https://github.com/commandlineparser/commandline) CLI parameters parsing
