@@ -114,7 +114,7 @@ A more user friendly option that runs on a browser.
     Example:
 
     ```shell
-    dotnet run --plugin-names "Abbey Road Vinyl" HG-2 bx_solo
+    dotnet run locate --plugin-names "Abbey Road Vinyl" HG-2 bx_solo
     ```
 
     To export the contents of all projects into a JSON file:
