@@ -424,10 +424,7 @@ public class LiveProjectAsyncService : ILiveProjectAsyncService
         try
         {
             logger.LogInformation("Getting all samples from all projects...");
-            var samples = await repository.GetAllSamplesFromProjects(limit);
-            return samples;
-            // var ret = samples.Select(x => x.Value);
-            // return ret;
+            return await repository.GetAllSamplesFromProjects(limit);
         }
         finally
         {

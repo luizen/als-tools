@@ -407,13 +407,10 @@ public partial class LiveProjectRavenRepository : ILiveProjectAsyncRepository
         try
         {
             using var session = store.OpenAsyncSession();
-            // return await session.Query<StringItemResult, AllSamples>()
-            //     .OrderBy(sample => sample.Value)
-            //     .Distinct()
-            //     .Take(limit ?? int.MaxValue) // Take all if limit is null
-            //     .ToListAsync();
 
             return await session.Query<StringItemResult, AllSamples>()
+                .OrderBy(sample => sample.Value)
+                .Limit(limit)
                 .ToListAsync();
         }
         finally
