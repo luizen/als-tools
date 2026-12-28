@@ -38,25 +38,20 @@ public class LiveProjectFileExtractionHandler : ILiveProjectFileExtractionHandle
         {
             logger.LogTrace("Opening project file as read-only...");
 
-            using (FileStream originalFileStream = File.OpenRead(projectFileFullPath))
-            {
-                logger.LogTrace("Unzipping file into memory...");
-                using (GZipStream decompressionStream = new GZipStream(originalFileStream, CompressionMode.Decompress))
-                {
-                    logger.LogTrace("Creating stream reader...");
-                    using (StreamReader unzip = new StreamReader(decompressionStream))
-                    {
-                        logger.LogTrace("Creating XPathDocument...");
-                        var xPathDoc = new XPathDocument(unzip);
-                        var nav = xPathDoc.CreateNavigator();
+            using var file = File.OpenRead(projectFileFullPath);
+            // Live can also open projects saved as plain XML.
+            bool isGzip = file.ReadByte() == 0x1f && file.ReadByte() == 0x8b;
+            file.Position = 0;
 
-                        logger.LogTrace("Calling the entry point: ExtractProject()...");
+            using var gzip = isGzip ? new GZipStream(file, CompressionMode.Decompress) : null;
+            using var reader = new StreamReader((Stream?)gzip ?? file);
 
-                        var project = ExtractProject(Path.GetFileName(projectFileFullPath), projectFileFullPath, nav);
-                        return project;
-                    }
-                }
-            }
+            logger.LogTrace("Creating XPathDocument...");
+            var xPathDoc = new XPathDocument(reader);
+            var nav = xPathDoc.CreateNavigator();
+
+            logger.LogTrace("Calling the entry point: ExtractProject()...");
+            return ExtractProject(Path.GetFileName(projectFileFullPath), projectFileFullPath, nav);
         }
         finally
         {
